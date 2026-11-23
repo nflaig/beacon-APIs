@@ -3,7 +3,7 @@ get:
   summary: Get execution payload envelope
   description: |
     Retrieves the cached execution payload envelope for the current proposer's slot, to be
-    signed and published via `publishExecutionPayloadEnvelope`.
+    published via `publishExecutionPayloadEnvelope`.
 
     The beacon node only caches the envelope for the current slot's locally built payload.
     Requests for older slots or slots where no envelope has been cached will return a 404

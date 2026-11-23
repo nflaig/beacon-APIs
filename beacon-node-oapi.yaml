@@ -505,10 +505,8 @@ components:
       $ref: "./types/gloas/execution_payload.yaml#/Gloas/ExecutionPayload"
     Gloas.ExecutionPayloadEnvelope:
       $ref: "./types/gloas/execution_payload_envelope.yaml#/Gloas/ExecutionPayloadEnvelope"
-    Gloas.SignedExecutionPayloadEnvelope:
-      $ref: "./types/gloas/execution_payload_envelope.yaml#/Gloas/SignedExecutionPayloadEnvelope"
-    Gloas.SignedExecutionPayloadEnvelopeContents:
-      $ref: "./types/gloas/execution_payload_envelope.yaml#/Gloas/SignedExecutionPayloadEnvelopeContents"
+    Gloas.ExecutionPayloadEnvelopeContents:
+      $ref: "./types/gloas/execution_payload_envelope.yaml#/Gloas/ExecutionPayloadEnvelopeContents"
     Gloas.PayloadAttestationData:
       $ref: "./types/gloas/payload_attestation.yaml#/Gloas/PayloadAttestationData"
     Gloas.PayloadTimelinessCommittee:

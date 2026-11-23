@@ -41,10 +41,10 @@ If proposing block, then at immediate start of slot:
    use `SignedBlockContents`. Echo the `Eth-Builder-Url` header if one was returned
 4. Post-Gloas, if self-building (the block's `builder_index` is [BUILDER_INDEX_SELF_BUILD](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#misc)):
    - Stateless (`include_payload=true`): envelope and blobs are already available from step 1.
-     Sign envelope and [submit `SignedExecutionPayloadEnvelopeContents`](#/Beacon/publishExecutionPayloadEnvelope)
+     [Submit `ExecutionPayloadEnvelopeContents`](#/Beacon/publishExecutionPayloadEnvelope)
      (envelope + blobs + KZG proofs) with `Eth-Blob-Data-Included: true`.
    - Stateful (`include_payload=false`): [fetch ExecutionPayloadEnvelope](#/Validator/getExecutionPayloadEnvelope)
-     from the same beacon node. Sign envelope and [submit `SignedExecutionPayloadEnvelope`](#/Beacon/publishExecutionPayloadEnvelope)
+     from the same beacon node and [submit it](#/Beacon/publishExecutionPayloadEnvelope)
      with `Eth-Blob-Data-Included: false` (beacon node attaches blobs and KZG proofs from its cache).
    - Must submit before [`get_payload_due_ms()`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/fork-choice.md#new-get_payload_due_ms) milliseconds into the slot
 
@@ -112,7 +112,7 @@ Building:
 2. Cache fields required to form an [ExecutionPayloadEnvelope](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#executionpayloadenvelope)
 3. Sign `ExecutionPayloadBid` to create `SignedExecutionPayloadBid`
 4. [Submit SignedExecutionPayloadBid](#/Beacon/publishExecutionPayloadBid) to network for proposer consideration
-5. If bid is selected by proposer in their block, sign envelope and [submit `SignedExecutionPayloadEnvelopeContents`](#/Beacon/publishExecutionPayloadEnvelope)
+5. If bid is selected by proposer in their block, [submit `ExecutionPayloadEnvelopeContents`](#/Beacon/publishExecutionPayloadEnvelope)
    (envelope + blobs + KZG proofs) with `Eth-Blob-Data-Included: true` via any beacon node
     - Must submit before [`get_payload_due_ms()`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/fork-choice.md#new-get_payload_due_ms) milliseconds into the slot
 
